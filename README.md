@@ -11,17 +11,25 @@ Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **macOS Ta
   - **Live user:** `live` / **Password:** `live`
 
 ## How to Assemble the `.iso`
-Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts (`part0` + `part1`). Download both parts from the **Releases** page and merge them:
+Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts (`part0` + `part1`). Download **both** parts (and `SHA256SUMS.txt`) from the **Releases** page into the same folder, open a terminal **inside that folder** (e.g. `cd ~/Downloads` or `cd ~/Scaricati`), and merge them:
 
 ### Linux / macOS
 ```bash
+cd ~/Downloads   # or ~/Scaricati
 cat CachyMac-26.2-x86_64.iso.part0 CachyMac-26.2-x86_64.iso.part1 > CachyMac-26.2-x86_64.iso
 sha256sum -c SHA256SUMS.txt
 ```
 
 ### Windows (CMD)
 ```cmd
+cd %USERPROFILE%\Downloads
 copy /b CachyMac-26.2-x86_64.iso.part0 + CachyMac-26.2-x86_64.iso.part1 CachyMac-26.2-x86_64.iso
+```
+
+### Windows (PowerShell)
+```powershell
+cd $HOME\Downloads
+cmd /c "copy /b CachyMac-26.2-x86_64.iso.part0 + CachyMac-26.2-x86_64.iso.part1 CachyMac-26.2-x86_64.iso"
 ```
 
 ## Legal & Trademarks
