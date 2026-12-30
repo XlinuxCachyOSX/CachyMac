@@ -23,3 +23,8 @@ sha256sum -c SHA256SUMS.txt
 ```cmd
 copy /b CachyMac-26.2-x86_64.iso.part0 + CachyMac-26.2-x86_64.iso.part1 CachyMac-26.2-x86_64.iso
 ```
+
+## Legal & Trademarks
+- **Disclaimer:** **CachyMac** is an unofficial, independent open-source Linux spin and is **not affiliated with, endorsed by, or sponsored by Apple Inc. or the CachyOS team**.
+- **No Proprietary Software:** Contains no proprietary Apple software or macOS binaries; it runs Linux + KDE Plasma 6 with open-source theming (`WhiteSur`, `KDE-Rounded-Corners`, `Panel Colorizer`, `plasma-macos-dock`, `Inter`, `JetBrains Mono`).
+- See [LEGAL.md](./LEGAL.md) and [LICENSE](./LICENSE) for full trademark notices, third-party credits, and GPL-3.0 license details.

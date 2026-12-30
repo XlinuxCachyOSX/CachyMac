@@ -1,0 +1,9 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+This repository's configuration scripts and documentation are licensed under the
+GNU General Public License v3.0 (GPL-3.0). Individual packages included in the
+ISO image remain under their respective open-source licenses (GPL-2.0+, GPL-3.0,
+LGPL, MIT, BSD, SIL OFL 1.1, etc.).
+
+Full license text: https://www.gnu.org/licenses/gpl-3.0.txt
