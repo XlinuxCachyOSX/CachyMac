@@ -85,14 +85,16 @@
             <span id="mock-clock">12:00</span>
           </div>
         </div>
-        <div class="mock-body">
+        <div class="mock-body" id="mock-desktop">
+          <div class="mock-hint" id="mock-hint">Trascina la finestra · usa i 3 bottoni · clicca le icone della Dock (prova Konsole!)</div>
+
           <div class="mock-window" id="mock-window">
-            <div class="mock-win-bar">
+            <div class="mock-win-bar" id="mock-win-bar">
               <span class="win-title">CachyMac Settings</span>
-              <div class="traffic" aria-hidden="true">
-                <i class="dot dot-min"></i>
-                <i class="dot dot-max"></i>
-                <i class="dot dot-cls"></i>
+              <div class="traffic">
+                <button type="button" class="dot dot-min" id="win-min" title="Minimizza" aria-label="Minimizza"></button>
+                <button type="button" class="dot dot-max" id="win-max" title="Massimizza" aria-label="Massimizza"></button>
+                <button type="button" class="dot dot-cls" id="win-cls" title="Chiudi" aria-label="Chiudi"></button>
               </div>
             </div>
             <div class="mock-win-content">
@@ -115,13 +117,31 @@
               </div>
             </div>
           </div>
+
+          <div class="mock-window mock-terminal hidden" id="mock-terminal">
+            <div class="mock-win-bar" id="mock-term-bar">
+              <span class="win-title">konsole — fish</span>
+              <div class="traffic">
+                <button type="button" class="dot dot-min" id="term-min" title="Minimizza" aria-label="Minimizza"></button>
+                <button type="button" class="dot dot-max" id="term-max" title="Massimizza" aria-label="Massimizza"></button>
+                <button type="button" class="dot dot-cls" id="term-cls" title="Chiudi" aria-label="Chiudi"></button>
+              </div>
+            </div>
+            <div class="mini-term-body" id="mini-term-out">
+              <div class="t-muted">Benvenuto in CachyMac Mini-Konsole! Scrivi <strong>help</strong> o <strong>fastfetch</strong>.</div>
+            </div>
+            <form class="mini-term-form" id="mini-term-form">
+              <span class="t-accent">❯</span>
+              <input id="mini-term-in" type="text" placeholder="help, fastfetch, theme ocean, clear..." autocomplete="off" spellcheck="false">
+            </form>
+          </div>
         </div>
         <div class="mock-dock glass-soft">
-          <span class="dock-ico d1" title="Files"></span>
-          <span class="dock-ico d2" title="Browser"></span>
-          <span class="dock-ico d3" title="Konsole"></span>
-          <span class="dock-ico d4" title="Settings"></span>
-          <span class="dock-ico d5" title="Music"></span>
+          <button type="button" class="dock-ico d1" id="dock-settings" title="Apri CachyMac Settings" aria-label="Apri CachyMac Settings"><span>S</span></button>
+          <button type="button" class="dock-ico d3" id="dock-konsole" title="Apri Mini-Konsole interattiva" aria-label="Apri Mini-Konsole"><span>&gt;_</span></button>
+          <button type="button" class="dock-ico d2" id="dock-theme" title="Cambia tema live" aria-label="Cambia tema"><span>✦</span></button>
+          <a class="dock-ico d4" href="#download" title="Scarica v26.5" aria-label="Download"><span>↓</span></a>
+          <a class="dock-ico d5" href="https://paypal.me/CachyMac" target="_blank" rel="noopener" title="Supporta su PayPal" aria-label="PayPal"><span>♥</span></a>
         </div>
       </div>
     </section>

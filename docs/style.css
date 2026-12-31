@@ -256,8 +256,27 @@ body {
   background: rgba(255, 255, 255, 0.08);
   font-size: 11px;
 }
-.mock-body { flex: 1; display: grid; place-items: center; padding: 28px 0; }
+.mock-body {
+  position: relative;
+  flex: 1;
+  min-height: 310px;
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+  overflow: hidden;
+}
+.mock-hint {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+}
 .mock-window {
+  position: relative;
   width: min(510px, 94%);
   border-radius: 18px;
   overflow: hidden;
@@ -267,7 +286,78 @@ body {
   -webkit-backdrop-filter: blur(var(--mock-blur)) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: background 0.15s ease;
+  transition: transform 0.25s cubic-bezier(.22, 1, .36, 1), opacity 0.22s ease, width 0.25s ease, height 0.25s ease;
+  z-index: 2;
+}
+.mock-window.hidden { display: none; }
+.mock-window.minimized { transform: translateY(150px) scale(0.2); opacity: 0; pointer-events: none; }
+.mock-window.maximized {
+  position: absolute !important;
+  inset: 10px !important;
+  width: auto !important;
+  transform: none !important;
+}
+.mock-win-bar { cursor: grab; user-select: none; }
+.mock-win-bar:active { cursor: grabbing; }
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.dot:hover { transform: scale(1.18); filter: brightness(1.15); }
+.mock-terminal {
+  width: min(520px, 94%);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+.mini-term-body {
+  padding: 12px 14px;
+  max-height: 170px;
+  min-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+.mini-term-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mini-term-form input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+}
+.dock-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .mock-win-bar {
   padding: 11px 14px;

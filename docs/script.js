@@ -135,3 +135,128 @@ if (langBtn) {
     });
   });
 }
+
+// =========================================================================
+// Interactive Mini-OS Desktop (Drag, Traffic Lights, Dock & Mini-Konsole)
+// =========================================================================
+function makeDraggable(win, handle) {
+  if (!win || !handle) return;
+  let dragging = false, startX = 0, startY = 0, ox = 0, oy = 0;
+  handle.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button") || win.classList.contains("maximized")) return;
+    dragging = true;
+    startX = e.clientX - ox;
+    startY = e.clientY - oy;
+    handle.setPointerCapture(e.pointerId);
+    win.style.transition = "none";
+  });
+  handle.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    ox = Math.max(-180, Math.min(180, e.clientX - startX));
+    oy = Math.max(-70, Math.min(70, e.clientY - startY));
+    win.style.transform = `translate(${ox}px, ${oy}px)`;
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    win.style.transition = "";
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+}
+
+const mockWin = document.getElementById("mock-window");
+const mockTerm = document.getElementById("mock-terminal");
+makeDraggable(mockWin, document.getElementById("mock-win-bar"));
+makeDraggable(mockTerm, document.getElementById("mock-term-bar"));
+
+function showOnly(target) {
+  [mockWin, mockTerm].forEach((w) => {
+    if (!w) return;
+    if (w === target) {
+      w.classList.remove("hidden", "minimized");
+    } else {
+      w.classList.add("hidden");
+    }
+  });
+}
+
+function wireControls(win, minId, maxId, clsId) {
+  const bMin = document.getElementById(minId);
+  const bMax = document.getElementById(maxId);
+  const bCls = document.getElementById(clsId);
+  if (bMin) bMin.addEventListener("click", () => { win.classList.remove("maximized"); win.classList.add("minimized"); });
+  if (bMax) bMax.addEventListener("click", () => { win.classList.remove("minimized"); win.classList.toggle("maximized"); });
+  if (bCls) bCls.addEventListener("click", () => { win.classList.remove("maximized", "minimized"); win.classList.add("hidden"); });
+}
+if (mockWin) wireControls(mockWin, "win-min", "win-max", "win-cls");
+if (mockTerm) wireControls(mockTerm, "term-min", "term-max", "term-cls");
+
+const dockSettings = document.getElementById("dock-settings");
+const dockKonsole = document.getElementById("dock-konsole");
+const dockTheme = document.getElementById("dock-theme");
+const termIn = document.getElementById("mini-term-in");
+const termOut = document.getElementById("mini-term-out");
+const termForm = document.getElementById("mini-term-form");
+
+if (dockSettings) dockSettings.addEventListener("click", () => showOnly(mockWin));
+if (dockKonsole) dockKonsole.addEventListener("click", () => { showOnly(mockTerm); if (termIn) setTimeout(() => termIn.focus(), 60); });
+
+const themeOrder = ["ocean", "violet", "emerald", "sunset", "rose", "graphite"];
+if (dockTheme) {
+  dockTheme.addEventListener("click", () => {
+    const cur = document.documentElement.dataset.theme || "ocean";
+    const next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+    document.documentElement.dataset.theme = next;
+    document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b.dataset.setTheme === next));
+    try { localStorage.setItem("cachymac-site-theme", next); } catch (_) {}
+  });
+}
+
+// Mini-Konsole commands
+if (termForm && termIn && termOut) {
+  const pushLine = (html) => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    termOut.appendChild(div);
+    termOut.scrollTop = termOut.scrollHeight;
+  };
+  termForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = termIn.value.trim();
+    if (!raw) return;
+    pushLine(`<span class="t-accent">❯</span> ${raw.replace(/</g, "&lt;")}`);
+    termIn.value = "";
+    const parts = raw.toLowerCase().split(/\s+/);
+    const cmd = parts[0];
+    if (cmd === "help") {
+      pushLine("Comandi: <strong>fastfetch</strong>, <strong>theme &lt;ocean|violet|emerald|sunset|rose|graphite&gt;</strong>, <strong>about</strong>, <strong>date</strong>, <strong>clear</strong>");
+    } else if (cmd === "clear") {
+      termOut.innerHTML = "";
+    } else if (cmd === "date") {
+      pushLine(new Date().toLocaleString("it-IT"));
+    } else if (cmd === "about") {
+      pushLine("CachyMac 26.5 (Liquid Glass) — CachyOS/Arch Linux + KDE Plasma 6.8.4 · GPL-3.0");
+    } else if (cmd === "theme") {
+      const th = parts[1];
+      if (themeOrder.includes(th)) {
+        document.documentElement.dataset.theme = th;
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b.dataset.setTheme === th));
+        pushLine(`Tema impostato su <strong>${th}</strong>.`);
+      } else {
+        pushLine("Temi disponibili: " + themeOrder.join(", "));
+      }
+    } else if (cmd === "fastfetch") {
+      pushLine(
+        `<span class="t-key">OS</span>       CachyMac 26.5 (Liquid Glass)\n` +
+        `<span class="t-key">Kernel</span>   Darwin 25.2.0 (XNU)\n` +
+        `<span class="t-key">Shell</span>    fish 4.9.3\n` +
+        `<span class="t-key">DE</span>       Aqua (Plasma 6.8.4)\n` +
+        `<span class="t-key">WM</span>       Quartz Compositor (KWin)\n` +
+        `<span class="t-key">Theme</span>    WhiteSurLiquidDark [Qt]`
+      );
+    } else {
+      pushLine(`Comando non trovato: ${cmd}. Scrivi <strong>help</strong>.`);
+    }
+  });
+}
