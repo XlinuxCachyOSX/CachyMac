@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CachyMac Settings
+Name[it]=Impostazioni CachyMac
+Comment=Personalizza animazioni, Liquid Glass, Dock e Barra Superiore
+Exec=cachymac-settings.py
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;
+Keywords=macos;cachymac;dock;blur;glass;animazioni;

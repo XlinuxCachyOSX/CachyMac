@@ -4,11 +4,21 @@ Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **macOS Ta
 
 ## Included Customizations
 - **Theme & Glass:** `WhiteSurLiquid-dark`, `Kvantum` (`WhiteSurLiquidDark`), and `KDE-Rounded-Corners` (`14px` on all 4 window corners + glass rim).
-- **Dock & Menu Bar:** Animated macOS Dock (`plasma-macos-dock` with `1.65x` parabolic zoom), Launchpad, Trash, and floating Liquid Glass Top Bar (`Panel Colorizer`) with Apple logo, Global Menu, and Spotlight (`Super + Space`).
-- **Animations & Hot Corners:** Magic Lamp (`magiclamp`), Scale, Maximize, Slide (3 Spaces), Sheet, Blur, Translucency, Shake Cursor, and 3 Hot Corners (Exposé, Mission Control, Show Desktop).
-- **Typography & Apps:** `Inter 4.1`, `JetBrains Mono`, `WhiteSur-dark` icons, `WhiteSur-cursors`, SDDM `WhiteSur` login screen, `fastfetch` (`CachyMac 26.2`), Dolphin (Finder), and Konsole (`macOS-Dark`).
+- **Dock & Menu Bar:** Animated macOS Dock (`plasma-macos-dock` with `1.72x` parabolic zoom, `zoomBlastRadius=3`, `LiquidGlass`), Launchpad, Trash, and floating Liquid Glass Top Bar (`Panel Colorizer` + `python-dbus`) with Apple logo, Global Menu, and Spotlight (`Super + Space`).
+- **Animations & Hot Corners:** Magic Lamp (`magiclamp`, `330ms`), Scale (`260ms`), Maximize (`250ms`), Slide (`280ms`, 3 Spaces), Slideback, Sheet, Blur (`15`), Vibrancy (`Saturation 1.32`), Translucency, Shake Cursor, and 3 Hot Corners (Exposé, Mission Control, Show Desktop).
+- **Typography & Apps:** `Inter 4.1`, `JetBrains Mono`, `WhiteSur-dark` icons, `WhiteSur-cursors`, SDDM `WhiteSur` login screen, `fastfetch` (`CachyMac 26.2 (Liquid Glass)`), Dolphin (Finder), Konsole (`macOS-Dark`), Kate, Gwenview, Ark, Spectacle.
+- **CachyMac Settings App (`cachymac-settings/`):** Pure-black minimal PySide6/Qt6 settings app with **8 sections & 75+ live controls** (Animations, Windows & Glass, Dock, Top Bar, Hot Corners & Desktop, Spotlight & Notifications, Apps & Behavior, Terminal & Wallpapers), persistent state (`~/.config/cachymac-settings.json`), `Ripristina default`, and live KWin effect reload.
 - **Clean Live Environment:** No personal user data or third-party user apps included.
   - **Live user:** `live` / **Password:** `live`
+
+## Install `CachyMac Settings` Manually
+Requires `pyside6` and `python-dbus` (on Arch/CachyOS: `sudo pacman -S pyside6 python-dbus`):
+```bash
+install -Dm755 cachymac-settings/cachymac-settings.py ~/.local/bin/cachymac-settings.py
+install -Dm644 cachymac-settings/cachymac-settings.desktop ~/.local/share/applications/cachymac-settings.desktop
+sed -i "s|Exec=cachymac-settings.py|Exec=$HOME/.local/bin/cachymac-settings.py|" ~/.local/share/applications/cachymac-settings.desktop
+update-desktop-database ~/.local/share/applications/
+```
 
 ## How to Assemble the `.iso`
 Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts (`part0` + `part1`). Download **both** parts (and `SHA256SUMS.txt`) from the **Releases** page into the same folder, open a terminal **inside that folder** (e.g. `cd ~/Downloads` or `cd ~/Scaricati`), and merge them:
