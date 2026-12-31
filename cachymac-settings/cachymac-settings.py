@@ -387,7 +387,7 @@ class CachyMacSettings(QMainWindow):
             "Angoli e Desktop",
             "Spotlight e Notifiche",
             "App e Comportamento",
-            "Terminale e Sfondi",
+            "Terminale, Mouse e Sfondi",
         ]:
             QListWidgetItem(text, self.sidebar)
         main_lay.addWidget(self.sidebar)
@@ -662,7 +662,7 @@ class CachyMacSettings(QMainWindow):
             make_card(self.cb_sp_clip, self.cb_sp_save),
         ))
 
-        # 7: Terminale e Sfondi
+        # 7: Terminale, Mouse e Sfondi
         self.kon_opacity = SliderRow("Opacità Terminale (Konsole)", 40, 100, int(round(read_konsole_opacity() * 100)), lambda v: f"{v}%")
         self.kon_margin = SliderRow("Margine interno Terminale", 0, 24, kread_int(KONSOLE_PROFILE, "General", "TerminalMargin", 12), lambda v: f"{v} px")
         self.kon_cursor = ComboRow(
@@ -672,7 +672,30 @@ class CachyMacSettings(QMainWindow):
         )
         self.cb_kon_blink = QCheckBox("Cursore lampeggiante")
         self.cb_kon_blink.setChecked(kread_bool(KONSOLE_PROFILE, "Cursor Options", "BlinkingCursorEnabled", True))
-        self.cursor_size = SliderRow("Dimensione puntatore mouse", 20, 42, kread_int("kcminputrc", "Mouse", "cursorSize", 28), lambda v: f"{v} px")
+
+        self.cursor_theme = ComboRow(
+            "Tema puntatore mouse",
+            [
+                ("macOS (apple_cursor)", "macOS"),
+                ("WhiteSur Cursors", "WhiteSur-cursors"),
+                ("Breeze Dark", "breeze_cursors"),
+                ("Breeze Light", "Breeze_Light"),
+                ("Capitaine", "capitaine-cursors"),
+            ],
+            kread("kcminputrc", "Mouse", "cursorTheme", "macOS"),
+        )
+        self.cursor_size = SliderRow("Dimensione puntatore mouse", 20, 48, kread_int("kcminputrc", "Mouse", "cursorSize", 24), lambda v: f"{v} px")
+        self.mouse_accel = SliderRow(
+            "Velocità puntatore", -100, 100,
+            int(round(float(kread("kcminputrc", "Mouse", "XLbInptPointerAcceleration", "0.0")) * 100)),
+            lambda v: f"{v/100:+.2f}",
+        )
+        self.cb_natural_scroll = QCheckBox("Scorrimento naturale (stile macOS)")
+        self.cb_natural_scroll.setChecked(kread_bool("kcminputrc", "Mouse", "XLbInptNaturalScroll", True))
+        self.cb_flat_accel = QCheckBox("Profilo accelerazione piatto (disattiva accelerazione macOS)")
+        self.cb_flat_accel.setChecked(kread_bool("kcminputrc", "Mouse", "XLbInptAccelProfileFlat", False))
+        self.cb_left_handed = QCheckBox("Modalità mancino (inverti tasti destro/sinistro)")
+        self.cb_left_handed.setChecked(kread_bool("kcminputrc", "Mouse", "XLbInptLeftHanded", False))
 
         wp_row = QHBoxLayout()
         wp_lbl = QLabel("Sfondo macOS 4K")
@@ -691,11 +714,13 @@ class CachyMacSettings(QMainWindow):
         wp_wrap.setLayout(wp_row)
 
         self.stack.addWidget(scrollable_page(
-            "Terminale e Sfondi",
+            "Terminale, Mouse e Sfondi",
+            section_label("Mouse e puntatore"),
+            make_card(self.cursor_theme, self.cursor_size, self.mouse_accel, self.cb_natural_scroll, self.cb_flat_accel, self.cb_left_handed),
+            section_label("Sfondi macOS 4K"),
+            make_card(wp_wrap),
             section_label("Konsole"),
             make_card(self.kon_opacity, self.kon_margin, self.kon_cursor, self.cb_kon_blink),
-            section_label("Cursore e sfondi"),
-            make_card(self.cursor_size, wp_wrap),
         ))
 
     def apply_wallpaper(self):
@@ -807,13 +832,34 @@ class CachyMacSettings(QMainWindow):
         kwrite("spectaclerc", "General", "copyImageToClipboard", str(self.cb_sp_clip.isChecked()).lower())
         kwrite("spectaclerc", "General", "autoSaveImage", str(self.cb_sp_save.isChecked()).lower())
 
-        # GTK & Cursore
-        kwrite("kcminputrc", "Mouse", "cursorSize", self.cursor_size.value())
+        # GTK & Mouse/Cursore
+        cur_theme = self.cursor_theme.data()
+        cur_size = self.cursor_size.value()
+        kwrite("kcminputrc", "Mouse", "cursorTheme", cur_theme)
+        kwrite("kcminputrc", "Mouse", "cursorSize", cur_size)
+        kwrite("kcminputrc", "Mouse", "XLbInptPointerAcceleration", f"{self.mouse_accel.value()/100:.2f}")
+        kwrite("kcminputrc", "Mouse", "XLbInptNaturalScroll", str(self.cb_natural_scroll.isChecked()).lower())
+        kwrite("kcminputrc", "Mouse", "XLbInptAccelProfileFlat", str(self.cb_flat_accel.isChecked()).lower())
+        kwrite("kcminputrc", "Mouse", "XLbInptLeftHanded", str(self.cb_left_handed.isChecked()).lower())
+
+        for d in [os.path.join(HOME, ".icons/default"), os.path.join(HOME, ".local/share/icons/default")]:
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "index.theme"), "w", encoding="utf-8") as f:
+                f.write(f"[Icon Theme]\nName=Default\nComment=Default Cursor Theme\nInherits={cur_theme}\n")
+        env_dir = os.path.join(HOME, ".config/plasma-workspace/env")
+        os.makedirs(env_dir, exist_ok=True)
+        with open(os.path.join(env_dir, "cursor.sh"), "w", encoding="utf-8") as f:
+            f.write(f"export XCURSOR_THEME={cur_theme}\nexport XCURSOR_SIZE={cur_size}\n")
+        subprocess.run(["plasma-apply-cursortheme", cur_theme, "--size", str(cur_size)], env=env, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
         for f in [os.path.join(HOME, ".config/gtk-3.0/settings.ini"), os.path.join(HOME, ".config/gtk-4.0/settings.ini")]:
             kwrite(f, "Settings", "gtk-decoration-layout", gtk_layout)
             kwrite(f, "Settings", "gtk-overlay-scrolling", str(self.cb_gtk_overlay.isChecked()).lower())
-            kwrite(f, "Settings", "gtk-cursor-theme-size", self.cursor_size.value())
+            kwrite(f, "Settings", "gtk-cursor-theme-name", cur_theme)
+            kwrite(f, "Settings", "gtk-cursor-theme-size", cur_size)
         subprocess.run(["gsettings", "set", "org.gnome.desktop.wm.preferences", "button-layout", gtk_layout], env=env, check=False)
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "cursor-theme", cur_theme], env=env, check=False)
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "cursor-size", str(cur_size)], env=env, check=False)
 
         # Konsole
         write_konsole_opacity(self.kon_opacity.value() / 100.0)
@@ -1028,7 +1074,12 @@ class CachyMacSettings(QMainWindow):
         self.kon_margin.setValue(12)
         self.kon_cursor.setData("2")
         self.cb_kon_blink.setChecked(True)
-        self.cursor_size.setValue(28)
+        self.cursor_theme.setData("macOS")
+        self.cursor_size.setValue(24)
+        self.mouse_accel.setValue(0)
+        self.cb_natural_scroll.setChecked(True)
+        self.cb_flat_accel.setChecked(False)
+        self.cb_left_handed.setChecked(False)
         self.apply_all()
         self.status_lbl.setText("Default ripristinati.")
 
