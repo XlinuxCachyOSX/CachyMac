@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -380,6 +381,7 @@ class CachyMacSettings(QMainWindow):
         self.sidebar.setObjectName("sidebar")
         self.sidebar.setFixedWidth(195)
         for text in [
+            "Temi (23)",
             "Animazioni",
             "Finestre e Vetro",
             "Dock",
@@ -424,7 +426,57 @@ class CachyMacSettings(QMainWindow):
         self.sidebar.setCurrentRow(0)
 
     def _build_pages(self):
-        # 0: Animazioni
+        # 0: Temi (20 preset cliccabili)
+        self.THEMES = [
+            ("Liquid Glass Dark",   "#121216", "#14141c", "#66ffffff", 36, 38, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Sonoma-dark.jpg", 120, 15, 72),
+            ("Liquid Glass Light",  "#e8eaf0", "#e2e5ed", "#88000000", 58, 52, "WhiteSurLiquid",     "WhiteSurLiquid",      "Sonoma-light.jpg", 90, 14, 88),
+            ("Midnight OLED",       "#000000", "#050507", "#50ffffff", 72, 65, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 95, 12, 65),
+            ("Sonoma Dark",         "#141820", "#141820", "#60ffffff", 42, 42, "WhiteSurDark",       "WhiteSur-dark",       "Sonoma-dark.jpg", 115, 15, 74),
+            ("Sonoma Light",        "#edf0f5", "#e8ebf2", "#66000000", 60, 54, "WhiteSur",           "WhiteSur",            "Sonoma-light.jpg", 85, 13, 88),
+            ("Ventura Sunset",      "#1c1412", "#1e1512", "#66ffd9b8", 44, 42, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Ventura-dark.jpg", 120, 15, 74),
+            ("Ventura Light",       "#f4eee8", "#f0e8e0", "#66403020", 60, 54, "WhiteSur",           "WhiteSur",            "Ventura-light.jpg", 85, 13, 88),
+            ("Monterey Deep",       "#161324", "#181428", "#66cbb8ff", 44, 42, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 125, 15, 74),
+            ("Monterey Morning",    "#241d33", "#261e36", "#66e2d4ff", 46, 44, "WhiteSurDark",       "WhiteSur-dark",       "Monterey-morning.jpg", 110, 14, 78),
+            ("Big Sur Dark",        "#101726", "#121a2b", "#66a8c8ff", 44, 42, "WhiteSurDark",       "WhiteSur-dark",       "WhiteSur-dark.jpg", 120, 15, 75),
+            ("Big Sur Morning",     "#1a2333", "#1c2638", "#66d0e4ff", 44, 42, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "WhiteSur-morning.jpg", 115, 14, 78),
+            ("Big Sur Light",       "#ebf0f7", "#e6ecf5", "#66000000", 62, 56, "WhiteSur",           "WhiteSur",            "WhiteSur-light.jpg", 80, 12, 88),
+            ("Nord Frost",          "#1e2430", "#202736", "#6688c0d0", 48, 46, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 110, 14, 78),
+            ("Catppuccin Mocha",    "#1e1e2e", "#181825", "#66cba6f7", 52, 48, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 115, 14, 78),
+            ("Tokyo Night",         "#1a1b26", "#16161e", "#667aa2f7", 50, 46, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Sonoma-dark.jpg", 118, 15, 76),
+            ("Dracula",             "#1e1b29", "#191622", "#66bd93f9", 50, 46, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 115, 14, 76),
+            ("Rose Pine",           "#191724", "#1f1d2e", "#66ebbcba", 48, 46, "WhiteSurDark",       "WhiteSur-dark",       "Ventura-dark.jpg", 115, 14, 78),
+            ("Emerald Glass",       "#0d1d17", "#0f221b", "#666ee7b7", 48, 44, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Sonoma-dark.jpg", 120, 15, 74),
+            ("Crimson Dark",        "#201014", "#241116", "#66ff6b81", 48, 44, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Ventura-dark.jpg", 120, 15, 74),
+            ("Graphite Pro",        "#1c1c1e", "#1c1c1e", "#58ffffff", 52, 48, "WhiteSurDark",       "WhiteSur-dark",       "WhiteSur-dark.jpg", 95, 13, 80),
+            ("Cyberpunk Neon",      "#140b24", "#190d2e", "#70ff00aa", 46, 44, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Monterey-dark.jpg", 135, 15, 72),
+            ("Liquid Amber",        "#1b160c", "#211b0f", "#70f5b041", 46, 44, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "Ventura-dark.jpg", 125, 15, 74),
+            ("Arctic Obsidian",     "#0c141a", "#0f1921", "#7038bdf8", 46, 44, "WhiteSurLiquidDark", "WhiteSurLiquid-dark", "WhiteSur-dark.jpg", 130, 15, 74),
+        ]
+
+        theme_grid_wrap = QWidget()
+        grid = QGridLayout(theme_grid_wrap)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(8)
+        for idx, t in enumerate(self.THEMES):
+            name, bar_hex = t[0], t[1]
+            btn = QPushButton(f"  {name}")
+            btn.setCursor(Qt.PointingHandCursor)
+            btn.setStyleSheet(
+                f"QPushButton {{ text-align: left; padding: 10px 14px; border-left: 4px solid {bar_hex}; "
+                f"background-color: #0d0d0f; border-top: 1px solid #1f1f22; border-right: 1px solid #1f1f22; "
+                f"border-bottom: 1px solid #1f1f22; border-radius: 8px; font-size: 13px; color: #f5f5f7; }}"
+                f"QPushButton:hover {{ background-color: #18181c; border-color: #3a3a3c; border-left: 4px solid {bar_hex}; }}"
+            )
+            btn.clicked.connect(lambda checked=False, theme=t: self.apply_theme_preset(theme))
+            grid.addWidget(btn, idx // 2, idx % 2)
+
+        self.stack.addWidget(scrollable_page(
+            "Temi (23)",
+            section_label("Scegli un tema — applica barra, dock, vetro, colori e sfondo"),
+            theme_grid_wrap,
+        ))
+
+        # 1: Animazioni
         self.anim_factor = SliderRow(
             "Velocità globale", 50, 150,
             int(round(float(kread("kdeglobals", "KDE", "AnimationDurationFactor", "0.96")) * 100)),
@@ -547,13 +599,15 @@ class CachyMacSettings(QMainWindow):
         )
         self.cb_dock_audio = QCheckBox("Indicatori audio sulle icone")
         self.cb_dock_audio.setChecked(st.get("dock_audio", True))
+        self.cb_dock_tint = QCheckBox("Icone tinte stile macOS Tahoe / iOS 18 (segue il tema)")
+        self.cb_dock_tint.setChecked(st.get("dock_tint", True))
 
         self.stack.addWidget(scrollable_page(
             "Dock",
             section_label("Animazione e icone"),
             make_card(self.cb_dock_zoom, self.dock_zoom, self.dock_blast, self.dock_size, self.dock_spacing, self.dock_pad, self.dock_elev, self.dock_height),
             section_label("Aspetto e comportamento"),
-            make_card(self.dock_blur_op, self.dock_blur_sat, self.dock_hiding, self.cb_dock_audio),
+            make_card(self.dock_blur_op, self.dock_blur_sat, self.dock_hiding, self.cb_dock_audio, self.cb_dock_tint),
         ))
 
         # 3: Barra Superiore
@@ -722,6 +776,349 @@ class CachyMacSettings(QMainWindow):
             section_label("Konsole"),
             make_card(self.kon_opacity, self.kon_margin, self.kon_cursor, self.cb_kon_blink),
         ))
+
+    def apply_theme_preset(self, theme):
+        name, bar_hex, dock_hex, border_hex, top_alpha, dock_op, color_scheme, plasma_theme, wp_file, rim_alpha, blur_str, kon_op = theme
+        env = qdbus_env()
+
+        # Sync UI controls to reflect chosen theme
+        self.top_alpha.setValue(top_alpha)
+        self.dock_blur_op.setValue(dock_op)
+        self.rc_alpha.setValue(rim_alpha)
+        self.blur_str.setValue(blur_str)
+        self.kon_opacity.setValue(kon_op)
+
+        # Generate a real KDE color scheme matching the chosen theme so ALL apps change color live!
+        is_dark = "Dark" in color_scheme
+        def hex_to_rgb_str(h):
+            h = h.lstrip("#")
+            return f"{int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)}"
+
+        accent_hex = border_hex[3:] if len(border_hex) == 9 else "0a84ff"
+        if accent_hex.lower() in ("ffffff", "000000"):
+            accent_hex = "0a84ff"
+        bg_rgb = hex_to_rgb_str(bar_hex)
+        alt_rgb = hex_to_rgb_str(dock_hex)
+        fg_rgb = "245,245,247" if is_dark else "17,17,20"
+        acc_rgb = hex_to_rgb_str(accent_hex)
+        cs_dir = os.path.join(HOME, ".local/share/color-schemes")
+        os.makedirs(cs_dir, exist_ok=True)
+        cs_path = os.path.join(cs_dir, "CachyMacActive.colors")
+        with open(cs_path, "w", encoding="utf-8") as f:
+            f.write(f"""[ColorEffects:Disabled]
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[Colors:Button]
+BackgroundAlternate={alt_rgb}
+BackgroundNormal={alt_rgb}
+DecorationFocus={acc_rgb}
+DecorationHover={acc_rgb}
+ForegroundNormal={fg_rgb}
+
+[Colors:Selection]
+BackgroundNormal={acc_rgb}
+ForegroundNormal=255,255,255
+
+[Colors:Tooltip]
+BackgroundNormal={alt_rgb}
+ForegroundNormal={fg_rgb}
+
+[Colors:View]
+BackgroundAlternate={alt_rgb}
+BackgroundNormal={bg_rgb}
+DecorationFocus={acc_rgb}
+DecorationHover={acc_rgb}
+ForegroundNormal={fg_rgb}
+
+[Colors:Window]
+BackgroundAlternate={alt_rgb}
+BackgroundNormal={bg_rgb}
+DecorationFocus={acc_rgb}
+DecorationHover={acc_rgb}
+ForegroundNormal={fg_rgb}
+
+[General]
+ColorScheme=CachyMacActive
+Name=CachyMac Active ({name})
+shadeSortColumn=true
+
+[WM]
+activeBackground={bg_rgb}
+activeForeground={fg_rgb}
+inactiveBackground={alt_rgb}
+inactiveForeground=150,150,160
+""")
+
+        # Apply KDE color scheme (flip via Breeze temporarily so Plasma detects the file change live)
+        subprocess.run(["plasma-apply-colorscheme", "BreezeDark" if is_dark else "BreezeLight"], env=env, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["plasma-apply-colorscheme", "CachyMacActive"], env=env, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["plasma-apply-desktoptheme", plasma_theme], env=env, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        # Map theme names to matched WhiteSur icon color variants
+        icon_map = {
+            "Graphite Pro": "WhiteSur-grey-dark",
+            "Emerald Glass": "WhiteSur-green-dark",
+            "Crimson Dark": "WhiteSur-red-dark",
+            "Dracula": "WhiteSur-purple-dark",
+            "Monterey Deep": "WhiteSur-purple-dark",
+            "Monterey Morning": "WhiteSur-purple-dark",
+            "Rose Pine": "WhiteSur-pink-dark",
+            "Ventura Sunset": "WhiteSur-orange-dark",
+            "Ventura Light": "WhiteSur-orange-light",
+            "Nord Frost": "WhiteSur-nord-dark",
+            "Tokyo Night": "WhiteSur-nord-dark",
+            "Catppuccin Mocha": "WhiteSur-nord-dark",
+            "Cyberpunk Neon": "WhiteSur-pink-dark",
+            "Liquid Amber": "WhiteSur-yellow-dark",
+            "Arctic Obsidian": "WhiteSur-nord-dark",
+        }
+        icon_theme = icon_map.get(name, "WhiteSur-dark" if is_dark else "WhiteSur-light")
+        kwrite("kdeglobals", "KDE", "widgetStyle", "kvantum-dark" if is_dark else "kvantum")
+        kwrite("kdeglobals", "Icons", "Theme", icon_theme)
+
+        # Tune Kvantum translucency dynamically for the selected theme
+        kv_file = os.path.join(HOME, ".config/Kvantum/WhiteSurLiquidDark/WhiteSurLiquidDark.kvconfig")
+        if os.path.exists(kv_file):
+            win_red = max(15, min(48, 86 - dock_op))
+            with open(kv_file, "r", encoding="utf-8") as f:
+                kv_txt = f.read()
+            kv_txt = re.sub(r"^translucent_windows=.*", "translucent_windows=true", kv_txt, flags=re.M)
+            kv_txt = re.sub(r"^blurring=.*", "blurring=true", kv_txt, flags=re.M)
+            kv_txt = re.sub(r"^popup_blurring=.*", "popup_blurring=true", kv_txt, flags=re.M)
+            kv_txt = re.sub(r"^reduce_window_opacity=.*", f"reduce_window_opacity={win_red}", kv_txt, flags=re.M)
+            kv_txt = re.sub(r"^reduce_menu_opacity=.*", f"reduce_menu_opacity={win_red}", kv_txt, flags=re.M)
+            with open(kv_file, "w", encoding="utf-8") as f:
+                f.write(kv_txt)
+        for f in [os.path.join(HOME, ".config/gtk-3.0/settings.ini"), os.path.join(HOME, ".config/gtk-4.0/settings.ini")]:
+            kwrite(f, "Settings", "gtk-icon-theme-name", icon_theme)
+            kwrite(f, "Settings", "gtk-theme-name", "WhiteSur-Dark" if is_dark else "WhiteSur-Light")
+            kwrite(f, "Settings", "gtk-application-prefer-dark-theme", 1 if is_dark else 0)
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", icon_theme], env=env, check=False)
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", "prefer-dark" if is_dark else "prefer-light"], env=env, check=False)
+        cache_file = os.path.join(HOME, ".cache/icon-cache.kcache")
+        if os.path.exists(cache_file):
+            try:
+                os.remove(cache_file)
+            except Exception:
+                pass
+        subprocess.Popen(["kbuildsycoca6", "--noincremental"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        kwrite("kwinrc", "Round-Corners", "ActiveOutlineAlpha", rim_alpha)
+        kwrite("kwinrc", "Effect-blur", "BlurStrength", blur_str)
+        write_konsole_opacity(kon_op / 100.0)
+
+        # Apply matched 4K wallpaper to Desktop + Lock Screen
+        wp_path = os.path.join(WALLPAPERS_DIR, wp_file)
+        if os.path.exists(wp_path):
+            subprocess.run(["plasma-apply-wallpaperimage", wp_path], env=env, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            kwrite("kscreenlockerrc", ["Greeter", "Wallpaper", "org.kde.image", "General"], "Image", f"file://{wp_path}")
+
+        # Update Top Bar & Dock glass colors
+        is_dark = "Dark" in color_scheme
+        fg_hex = "#ffffff" if is_dark else "#111114"
+        hover_hex = "#ffffff" if is_dark else "#000000"
+        top_settings = json.dumps({
+            "nativePanel": {
+                "background": {"enabled": False, "opacity": 1.0, "shadow": False},
+                "floatingDialogs": self.cb_top_float.isChecked(),
+                "fillAreaOnDeFloat": False,
+                "screenEdgeMargin": 6 if self.cb_top_float.isChecked() else 0,
+            },
+            "panel": {
+                "normal": {
+                    "enabled": True,
+                    "blurBehind": True,
+                    "backgroundColor": {"enabled": True, "sourceType": 0, "custom": bar_hex, "alpha": round(top_alpha / 100.0, 2)},
+                    "foregroundColor": {"enabled": True, "sourceType": 0, "custom": fg_hex, "alpha": 1.0},
+                    "radius": {"enabled": self.top_radius.value() > 0, "corner": {"topLeft": self.top_radius.value(), "topRight": self.top_radius.value(), "bottomLeft": self.top_radius.value(), "bottomRight": self.top_radius.value()}},
+                    "margin": {"enabled": self.cb_top_float.isChecked(), "side": {"left": 10, "right": 10, "top": 6, "bottom": 0}},
+                    "padding": {"enabled": True, "side": {"left": 12, "right": 12, "top": 0, "bottom": 0}},
+                    "border": {"enabled": self.top_border.value() > 0, "width": 1, "color": {"enabled": True, "sourceType": 0, "custom": hover_hex, "alpha": round(self.top_border.value() / 100.0, 2)}},
+                    "shadow": {"background": {"enabled": self.top_shadow.value() > 0, "size": self.top_shadow.value(), "xOffset": 0, "yOffset": 4, "color": {"enabled": True, "sourceType": 0, "custom": "#000000", "alpha": 0.45}}},
+                }
+            },
+            "widgets": {
+                "hovered": {
+                    "enabled": True,
+                    "backgroundColor": {"enabled": True, "sourceType": 0, "custom": hover_hex, "alpha": round(self.top_hover.value() / 100.0, 2)},
+                    "radius": {"enabled": True, "corner": {"topLeft": 8, "topRight": 8, "bottomLeft": 8, "bottomRight": 8}},
+                }
+            },
+            "trayWidgets": {"customCellSizeEnabled": False},
+        })
+        # Tinted Dock icon colors per theme (macOS Tahoe / iOS 18 style)
+        tint_map = {
+            "Liquid Glass Dark":   ("#0a84ff", False),
+            "Liquid Glass Light":  ("#0a84ff", False),
+            "Midnight OLED":       ("#8e8e93", True),
+            "Sonoma Dark":         ("#3b82f6", True),
+            "Sonoma Light":        ("#3b82f6", False),
+            "Ventura Sunset":      ("#ff9f43", True),
+            "Ventura Light":       ("#ff9f43", False),
+            "Monterey Deep":       ("#a855f7", True),
+            "Monterey Morning":    ("#c084fc", True),
+            "Big Sur Dark":        ("#2563eb", True),
+            "Big Sur Morning":     ("#60a5fa", True),
+            "Big Sur Light":       ("#2563eb", False),
+            "Nord Frost":          ("#88c0d0", True),
+            "Catppuccin Mocha":    ("#cba6f7", True),
+            "Tokyo Night":         ("#7aa2f7", True),
+            "Dracula":             ("#bd93f9", True),
+            "Rose Pine":           ("#ebbcba", True),
+            "Emerald Glass":       ("#10b981", True),
+            "Crimson Dark":        ("#ff4757", True),
+            "Graphite Pro":        ("#808080", True),
+            "Cyberpunk Neon":      ("#ff00aa", True),
+            "Liquid Amber":        ("#f5b041", True),
+            "Arctic Obsidian":     ("#38bdf8", True),
+        }
+        tint_hex, default_tint = tint_map.get(name, ("#0a84ff", False))
+        tint_on = self.cb_dock_tint.isChecked() and default_tint
+
+        # Generate dynamic tinted Launchpad icon SVG matching the chosen theme!
+        lp_dir = os.path.join(HOME, ".local/share/icons")
+        os.makedirs(lp_dir, exist_ok=True)
+        lp_bg = dock_hex if is_dark else "#f2f2f7"
+        lp_path = os.path.join(lp_dir, f"launchpad-theme-{tint_hex.lstrip('#')}.svg")
+        with open(lp_path, "w", encoding="utf-8") as f:
+            f.write(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="{lp_bg}" fill-opacity="0.92" stroke="{tint_hex}" stroke-width="2.5"/>
+  <rect x="14" y="14" width="10" height="10" rx="3" fill="{tint_hex}"/>
+  <rect x="27" y="14" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.85"/>
+  <rect x="40" y="14" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.70"/>
+  <rect x="14" y="27" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.85"/>
+  <rect x="27" y="27" width="10" height="10" rx="3" fill="{tint_hex}"/>
+  <rect x="40" y="27" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.85"/>
+  <rect x="14" y="40" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.70"/>
+  <rect x="27" y="40" width="10" height="10" rx="3" fill="{tint_hex}" opacity="0.85"/>
+  <rect x="40" y="40" width="10" height="10" rx="3" fill="{tint_hex}"/>
+</svg>""")
+
+        js = f"""
+        var p = panels();
+        for (var i = 0; i < p.length; i++) {{
+            var w = p[i].widgets();
+            if (p[i].location == "top") {{
+                for (var j = 0; j < w.length; j++) {{
+                    if (w[j].type == "luisbocanegra.panel.colorizer") {{
+                        w[j].currentConfigGroup = ["General"];
+                        w[j].writeConfig("globalSettings", {json.dumps(top_settings)});
+                    }}
+                }}
+            }}
+            if (p[i].location == "bottom") {{
+                for (var j = 0; j < w.length; j++) {{
+                    if (w[j].type == "org.kde.plasma.kickerdash") {{
+                        w[j].currentConfigGroup = ["General"];
+                        w[j].writeConfig("icon", {json.dumps(lp_path)});
+                    }}
+                    if (w[j].type == "com.github.mattanis.macosdock") {{
+                        w[j].currentConfigGroup = ["General"];
+                        w[j].writeConfig("containerBackgroundColor", {json.dumps(dock_hex)});
+                        w[j].writeConfig("containerBorderColor", {json.dumps(border_hex)});
+                        w[j].writeConfig("blurOpacity", {dock_op / 100.0:.2f});
+                        w[j].writeConfig("iconTintEnabled", {str(tint_on).lower()});
+                        w[j].writeConfig("iconTintColor", {json.dumps(tint_hex)});
+                    }}
+                }}
+            }}
+        }}
+        """
+        # Update CachyMac Settings' own colors live to match the selected theme
+        self.apply_app_theme(bar_hex, dock_hex, is_dark)
+
+        eval_plasma_js(js)
+        subprocess.run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"], env=env, check=False)
+        self.status_lbl.setText(f"Tema applicato: {name}")
+
+    def apply_app_theme(self, bar_hex: str, dock_hex: str, is_dark: bool):
+        if is_dark:
+            bg = bar_hex
+            side = dock_hex
+            card = "#16161b" if bar_hex in ("#000000", "#050507") else bar_hex
+            border = "rgba(255, 255, 255, 0.14)"
+            sel = "rgba(255, 255, 255, 0.14)"
+            hover = "rgba(255, 255, 255, 0.07)"
+            fg = "#f5f5f7"
+            muted = "#98989f"
+            track = "rgba(255, 255, 255, 0.18)"
+            p_bg = "#ffffff"
+            p_fg = "#000000"
+        else:
+            bg = bar_hex
+            side = dock_hex
+            card = "#ffffff"
+            border = "rgba(0, 0, 0, 0.12)"
+            sel = "rgba(0, 0, 0, 0.10)"
+            hover = "rgba(0, 0, 0, 0.05)"
+            fg = "#111114"
+            muted = "#55555c"
+            track = "rgba(0, 0, 0, 0.16)"
+            p_bg = "#111114"
+            p_fg = "#ffffff"
+
+        self.setStyleSheet(f"""
+        QMainWindow, QWidget#root {{
+            background-color: {bg};
+            color: {fg};
+            font-family: "Inter", sans-serif;
+        }}
+        QListWidget#sidebar {{
+            background-color: {side};
+            border: none;
+            border-right: 1px solid {border};
+            padding: 14px 10px;
+            outline: none;
+            font-size: 13px;
+        }}
+        QListWidget#sidebar::item {{
+            padding: 8px 12px;
+            border-radius: 7px;
+            color: {muted};
+            margin-bottom: 2px;
+        }}
+        QListWidget#sidebar::item:selected {{
+            background-color: {sel};
+            color: {fg};
+            font-weight: 600;
+        }}
+        QListWidget#sidebar::item:hover:!selected {{
+            background-color: {hover};
+            color: {fg};
+        }}
+        QScrollArea, QScrollArea > QWidget > QWidget {{
+            background: transparent;
+            border: none;
+        }}
+        QScrollBar:vertical {{ background: transparent; width: 6px; }}
+        QScrollBar::handle:vertical {{ background: {track}; border-radius: 3px; min-height: 24px; }}
+        QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
+        QFrame.card {{
+            background-color: {card};
+            border: 1px solid {border};
+            border-radius: 10px;
+        }}
+        QLabel.pageTitle {{ font-size: 18px; font-weight: 600; color: {fg}; margin-bottom: 4px; }}
+        QLabel.sectionLabel {{ font-size: 11px; font-weight: 600; color: {muted}; text-transform: uppercase; margin-top: 6px; margin-bottom: 2px; }}
+        QLabel.rowLabel {{ font-size: 13px; color: {fg}; }}
+        QLabel.valueBadge {{ font-size: 12px; color: {muted}; font-weight: 500; min-width: 58px; }}
+        QSlider::groove:horizontal {{ height: 3px; background: {track}; border-radius: 2px; }}
+        QSlider::sub-page:horizontal {{ background: {fg}; border-radius: 2px; }}
+        QSlider::handle:horizontal {{ width: 14px; height: 14px; margin: -6px 0; border-radius: 7px; background: {fg}; border: 1px solid {bg}; }}
+        QCheckBox {{ font-size: 13px; color: {fg}; spacing: 10px; }}
+        QCheckBox::indicator {{ width: 15px; height: 15px; border-radius: 4px; border: 1px solid {border}; background: {hover}; }}
+        QCheckBox::indicator:checked {{ background: {fg}; border-color: {fg}; }}
+        QComboBox {{ background-color: {hover}; border: 1px solid {border}; border-radius: 7px; padding: 5px 10px; color: {fg}; font-size: 13px; min-width: 170px; }}
+        QPushButton {{ background-color: {hover}; border: 1px solid {border}; border-radius: 7px; padding: 7px 14px; color: {fg}; font-size: 13px; font-weight: 500; }}
+        QPushButton:hover {{ background-color: {sel}; }}
+        QPushButton#primaryBtn {{ background-color: {p_bg}; border: 1px solid {p_bg}; color: {p_fg}; font-weight: 600; }}
+        QPushButton#primaryBtn:hover {{ opacity: 0.9; }}
+        """)
 
     def apply_wallpaper(self):
         name = self.wp_combo.currentText()
@@ -918,6 +1315,7 @@ class CachyMacSettings(QMainWindow):
                         w[j].writeConfig("blurOpacity", {self.dock_blur_op.value()/100:.2f});
                         w[j].writeConfig("blurSaturation", {self.dock_blur_sat.value()/100:.2f});
                         w[j].writeConfig("indicateAudioStreams", {str(self.cb_dock_audio.isChecked()).lower()});
+                        w[j].writeConfig("iconTintEnabled", {str(self.cb_dock_tint.isChecked()).lower()});
                     }}
                 }}
             }}
@@ -1084,7 +1482,9 @@ class CachyMacSettings(QMainWindow):
         self.status_lbl.setText("Default ripristinati.")
 
     def restart_plasmashell(self):
-        subprocess.Popen(["systemctl", "--user", "restart", "plasma-plasmashell.service"], env=qdbus_env())
+        env = qdbus_env()
+        subprocess.run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"], env=env, check=False)
+        subprocess.Popen(["systemctl", "--user", "restart", "plasma-plasmashell.service"], env=env)
         self.status_lbl.setText("Riavvio Plasma...")
 
 
