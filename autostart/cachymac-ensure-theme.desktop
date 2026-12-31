@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=CachyMac Ensure Traffic Light Buttons
+Exec=$HOME/.local/bin/cachymac-ensure-theme.sh
+OnlyShowIn=KDE;
+X-KDE-AutostartPhase=2
+NoDisplay=true
