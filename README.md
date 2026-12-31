@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./assets/cachymac-banner.png" alt="CachyMac 26.3 Banner" width="100%" />
+  <img src="./assets/cachymac-banner.png" alt="CachyMac 26.4 Banner" width="100%" />
 </p>
 
-# CachyMac 26.3 (Liquid Glass)
+# CachyMac 26.4 (Liquid Glass)
 
 Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **Liquid Glass** desktop experience on KDE Plasma 6 (Wayland), featuring CachyMac's own minimalist vector branding.
 
@@ -12,7 +12,7 @@ Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **Liquid G
 - **23 Live Themes & Tinted Icons:** Instant theme switching with dynamic `CachyMacActive.colors`, dynamic Kvantum translucency, **27 `WhiteSur` icon variants**, `GE.Colorize` tinted Dock icons, and dynamic tinted Launchpad SVG.
 - **Dock & Menu Bar:** Animated Dock (`plasma-macos-dock` with parabolic zoom & elevation), Launchpad, Trash, and floating Liquid Glass Top Bar (`Panel Colorizer` + `python-dbus`) with CachyMac logo, Global Menu, and Spotlight (`Super + Space`).
 - **Animations & Hot Corners:** Magic Lamp (`magiclamp`, `330ms`), Scale (`260ms`), Maximize (`250ms`), Slide (`280ms`, 3 Spaces), Slideback, Sheet, Blur (`15`), Vibrancy (`Saturation 1.32`), Translucency, Shake Cursor, and 3 Hot Corners (Exposé, Mission Control, Show Desktop).
-- **Typography, Cursors & Wallpapers:** `Inter 4.1`, `JetBrains Mono`, `apple_cursor` (`macOS`), **12 4K wallpapers**, SDDM `WhiteSur` login screen, and `fastfetch` (`CachyMac 26.3 (Liquid Glass)`).
+- **Typography, Cursors & Wallpapers:** `Inter 4.1`, `JetBrains Mono`, `apple_cursor` (`macOS`), **12 4K wallpapers**, SDDM `WhiteSur` login screen, and `fastfetch` (`CachyMac 26.4 (Liquid Glass)`).
 - **CachyMac Settings App (`cachymac-settings/`):** Pure-black minimal PySide6/Qt6 settings app with **9 sections (23 Themes + 75+ live controls)**, live app theming, Mouse settings, persistent state (`~/.config/cachymac-settings.json`), `Ripristina default`, and `reset-failed` Plasma restart fix.
 - **Clean Live Environment:** No personal user data or third-party user apps included.
   - **Live user:** `live` / **Password:** `live`
@@ -32,20 +32,20 @@ Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts
 ### Linux / macOS
 ```bash
 cd ~/Downloads   # or ~/Scaricati
-cat CachyMac-26.3-x86_64.iso.part0 CachyMac-26.3-x86_64.iso.part1 > CachyMac-26.3-x86_64.iso
+cat CachyMac-26.4-x86_64.iso.part0 CachyMac-26.4-x86_64.iso.part1 > CachyMac-26.4-x86_64.iso
 sha256sum -c SHA256SUMS.txt
 ```
 
 ### Windows (CMD)
 ```cmd
 cd %USERPROFILE%\Downloads
-copy /b CachyMac-26.3-x86_64.iso.part0 + CachyMac-26.3-x86_64.iso.part1 CachyMac-26.3-x86_64.iso
+copy /b CachyMac-26.4-x86_64.iso.part0 + CachyMac-26.4-x86_64.iso.part1 CachyMac-26.4-x86_64.iso
 ```
 
 ### Windows (PowerShell)
 ```powershell
 cd $HOME\Downloads
-cmd /c "copy /b CachyMac-26.3-x86_64.iso.part0 + CachyMac-26.3-x86_64.iso.part1 CachyMac-26.3-x86_64.iso"
+cmd /c "copy /b CachyMac-26.4-x86_64.iso.part0 + CachyMac-26.4-x86_64.iso.part1 CachyMac-26.4-x86_64.iso"
 ```
 
 ## Legal & Trademarks
