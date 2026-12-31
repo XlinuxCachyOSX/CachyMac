@@ -260,3 +260,108 @@ if (termForm && termIn && termOut) {
     }
   });
 }
+
+// =========================================================================
+// Fullscreen Desktop Simulator toggle
+// =========================================================================
+const mockRoot = document.querySelector(".mockup");
+const mockFsBtn = document.getElementById("mock-fs-btn");
+if (mockRoot && mockFsBtn) {
+  mockFsBtn.addEventListener("click", () => {
+    const active = mockRoot.classList.toggle("fs-active");
+    mockFsBtn.textContent = active ? "✕ Esci" : "⛶ Fullscreen";
+    document.body.style.overflow = active ? "hidden" : "";
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mockRoot.classList.contains("fs-active")) {
+      mockRoot.classList.remove("fs-active");
+      mockFsBtn.textContent = "⛶ Fullscreen";
+      document.body.style.overflow = "";
+    }
+  });
+}
+
+// =========================================================================
+// Interactive Particle Field (reacts to mouse & click + active theme color)
+// =========================================================================
+(function initParticles() {
+  const canvas = document.getElementById("fx-canvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const mouse = { x: -9999, y: -9999 };
+  const count = window.innerWidth < 700 ? 34 : 64;
+  const pts = [];
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < count; i++) {
+    pts.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 1.4 + Math.random() * 1.8,
+    });
+  }
+
+  window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  window.addEventListener("pointerleave", () => { mouse.x = -9999; mouse.y = -9999; });
+  window.addEventListener("click", (e) => {
+    pts.forEach((p) => {
+      const dx = p.x - e.clientX, dy = p.y - e.clientY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 180 && dist > 1) {
+        const push = (1 - dist / 180) * 3.5;
+        p.vx += (dx / dist) * push;
+        p.vy += (dy / dist) * push;
+      }
+    });
+  });
+
+  function step() {
+    ctx.clearRect(0, 0, w, h);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#38bdf8";
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.99; p.vy *= 0.99;
+      if (Math.abs(p.vx) < 0.08) p.vx += (Math.random() - 0.5) * 0.12;
+      if (Math.abs(p.vy) < 0.08) p.vy += (Math.random() - 0.5) * 0.12;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 170) {
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = (1 - md / 170) * 0.35;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 120) {
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = (1 - d / 120) * 0.16;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 0.65;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
