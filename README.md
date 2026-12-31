@@ -1,13 +1,19 @@
+<p align="center">
+  <img src="./assets/cachymac-banner.png" alt="CachyMac 26.3 Banner" width="100%" />
+</p>
+
 # CachyMac 26.3 (Liquid Glass)
 
-Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **macOS Tahoe (Liquid Glass)** desktop experience on KDE Plasma 6 (Wayland).
+Bootable CachyOS / Arch Linux Live ISO pre-configured with a complete **Liquid Glass** desktop experience on KDE Plasma 6 (Wayland), featuring CachyMac's own minimalist vector branding.
 
 ## Included Customizations
+- **Original Branding:** Custom CachyMac vector logo (`assets/cachymac-logo.svg` in the top bar) and banner (`assets/cachymac-banner.png`).
 - **Theme & Glass:** `WhiteSurLiquid-dark`, `Kvantum` (`WhiteSurLiquidDark`), and `KDE-Rounded-Corners` (`14px` on all 4 window corners + glass rim).
-- **Dock & Menu Bar:** Animated macOS Dock (`plasma-macos-dock` with `1.72x` parabolic zoom, `zoomBlastRadius=3`, `LiquidGlass`), Launchpad, Trash, and floating Liquid Glass Top Bar (`Panel Colorizer` + `python-dbus`) with Apple logo, Global Menu, and Spotlight (`Super + Space`).
+- **23 Live Themes & Tinted Icons:** Instant theme switching with dynamic `CachyMacActive.colors`, dynamic Kvantum translucency, **27 `WhiteSur` icon variants**, `GE.Colorize` tinted Dock icons, and dynamic tinted Launchpad SVG.
+- **Dock & Menu Bar:** Animated Dock (`plasma-macos-dock` with parabolic zoom & elevation), Launchpad, Trash, and floating Liquid Glass Top Bar (`Panel Colorizer` + `python-dbus`) with CachyMac logo, Global Menu, and Spotlight (`Super + Space`).
 - **Animations & Hot Corners:** Magic Lamp (`magiclamp`, `330ms`), Scale (`260ms`), Maximize (`250ms`), Slide (`280ms`, 3 Spaces), Slideback, Sheet, Blur (`15`), Vibrancy (`Saturation 1.32`), Translucency, Shake Cursor, and 3 Hot Corners (Exposé, Mission Control, Show Desktop).
-- **Typography & Apps:** `Inter 4.1`, `JetBrains Mono`, `WhiteSur-dark` icons, `WhiteSur-cursors`, SDDM `WhiteSur` login screen, `fastfetch` (`CachyMac 26.3 (Liquid Glass)`), Dolphin (Finder), Konsole (`macOS-Dark`), Kate, Gwenview, Ark, Spectacle.
-- **CachyMac Settings App (`cachymac-settings/`):** Pure-black minimal PySide6/Qt6 settings app with **8 sections & 75+ live controls** (Animations, Windows & Glass, Dock, Top Bar, Hot Corners & Desktop, Spotlight & Notifications, Apps & Behavior, Terminal & Wallpapers), persistent state (`~/.config/cachymac-settings.json`), `Ripristina default`, and live KWin effect reload.
+- **Typography, Cursors & Wallpapers:** `Inter 4.1`, `JetBrains Mono`, `apple_cursor` (`macOS`), **12 4K wallpapers**, SDDM `WhiteSur` login screen, and `fastfetch` (`CachyMac 26.3 (Liquid Glass)`).
+- **CachyMac Settings App (`cachymac-settings/`):** Pure-black minimal PySide6/Qt6 settings app with **9 sections (23 Themes + 75+ live controls)**, live app theming, Mouse settings, persistent state (`~/.config/cachymac-settings.json`), `Ripristina default`, and `reset-failed` Plasma restart fix.
 - **Clean Live Environment:** No personal user data or third-party user apps included.
   - **Live user:** `live` / **Password:** `live`
 
@@ -21,7 +27,7 @@ update-desktop-database ~/.local/share/applications/
 ```
 
 ## How to Assemble the `.iso`
-Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts (`part0` + `part1`). Download **both** parts (and `SHA256SUMS.txt`) from the **Releases** page into the same folder, open a terminal **inside that folder** (e.g. `cd ~/Downloads` or `cd ~/Scaricati`), and merge them:
+Because GitHub Releases has a 2 GB per-file limit, the ISO is split into 2 parts (`part0` + `part1`). Download **both** parts (and `SHA256SUMS.txt`) from the **Releases** page into the same folder, open a terminal **inside that folder**, and merge them:
 
 ### Linux / macOS
 ```bash
