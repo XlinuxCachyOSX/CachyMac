@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="ocean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CachyMac (Liquid Glass) — ISO Linux veloce ed elegante basata su CachyOS/Arch Linux con 23 temi live, dock animata e CachyMac Settings.">
+  <meta name="theme-color" content="#05070e">
+  <title>CachyMac — Liquid Glass Linux Desktop</title>
+  <link rel="icon" type="image/svg+xml" href="./cachymac-logo.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Ambient aurora orbs -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="nav-wrap">
+    <nav class="nav glass">
+      <a class="brand" href="#top">
+        <img src="./cachymac-logo.svg" alt="CachyMac logo" width="28" height="28">
+        <span>CachyMac</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Funzionalità</a>
+        <a href="#themes">Temi</a>
+        <a href="#download">Download</a>
+        <a href="#support">Supporta</a>
+      </div>
+      <a class="btn btn-sm btn-accent" href="https://paypal.me/CachyMac" target="_blank" rel="noopener">Dona</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <span class="pill glass">Release v26.5 · Liquid Glass</span>
+      <h1>Velocità Arch.<br><span class="grad-text">Eleganza Liquid Glass.</span></h1>
+      <p class="lead">
+        Una distribuzione Linux live e installabile basata su CachyOS e KDE Plasma,
+        curata nei minimi dettagli: 23 temi dal vivo, trasparenze frosted glass,
+        dock animata e prestazioni fulminee out-of-the-box.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/XlinuxCachyOSX/CachyMac/releases/tag/v26.5" target="_blank" rel="noopener">
+          Scarica v26.5 Gratis
+        </a>
+        <a class="btn btn-ghost glass" href="https://github.com/XlinuxCachyOSX/CachyMac" target="_blank" rel="noopener">
+          Codice su GitHub
+        </a>
+      </div>
+
+      <!-- Interactive Liquid Glass Desktop Mockup -->
+      <div class="mockup glass" aria-label="Anteprima interattiva desktop CachyMac">
+        <div class="mock-topbar glass-soft">
+          <div class="mock-left">
+            <img src="./cachymac-logo.svg" alt="" width="14" height="14">
+            <strong>CachyMac</strong>
+            <span>File</span>
+            <span>Vista</span>
+            <span>Finestra</span>
+          </div>
+          <div class="mock-right">
+            <span>Liquid Glass</span>
+            <span id="mock-clock">12:00</span>
+          </div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-window glass-soft">
+            <div class="mock-win-bar">
+              <span class="win-title">CachyMac Settings</span>
+              <div class="traffic">
+                <i class="dot dot-min"></i>
+                <i class="dot dot-max"></i>
+                <i class="dot dot-cls"></i>
+              </div>
+            </div>
+            <div class="mock-win-content">
+              <div class="mock-chip-row">
+                <span class="mock-tag active">Temi (23)</span>
+                <span class="mock-tag">Animazioni</span>
+                <span class="mock-tag">Vetro</span>
+                <span class="mock-tag">Dock</span>
+              </div>
+              <p class="mock-text">Cambia tema, trasparenze Kvantum, icone, cursori e sfondi 4K in tempo reale senza riavviare.</p>
+              <div class="mock-bar"><i class="mock-bar-fill"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-dock glass-soft">
+          <span class="dock-ico d1"></span>
+          <span class="dock-ico d2"></span>
+          <span class="dock-ico d3"></span>
+          <span class="dock-ico d4"></span>
+          <span class="dock-ico d5"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Theme Switcher -->
+    <section id="themes" class="container section">
+      <div class="section-head">
+        <h2>Prova i colori dal vivo</h2>
+        <p>Scegli una palette qui sotto: il sito e l'anteprima desktop si aggiornano istantaneamente, proprio come in CachyMac Settings.</p>
+      </div>
+      <div class="theme-pills">
+        <button class="theme-btn active" data-set-theme="ocean"><i style="background:#38bdf8"></i>Ocean</button>
+        <button class="theme-btn" data-set-theme="violet"><i style="background:#a78bfa"></i>Midnight</button>
+        <button class="theme-btn" data-set-theme="emerald"><i style="background:#34d399"></i>Emerald</button>
+        <button class="theme-btn" data-set-theme="sunset"><i style="background:#fb923c"></i>Sunset</button>
+        <button class="theme-btn" data-set-theme="rose"><i style="background:#fb7185"></i>Rose</button>
+        <button class="theme-btn" data-set-theme="graphite"><i style="background:#e4e4e7"></i>Graphite</button>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container section">
+      <div class="section-head">
+        <h2>Pensato per essere bello e velocissimo</h2>
+        <p>Zero bloat, zero configurazioni manuali noiose: avvia da chiavetta USB o installa su disco.</p>
+      </div>
+      <div class="grid">
+        <article class="card glass">
+          <div class="card-badge">23</div>
+          <h3>Temi Live</h3>
+          <p>Palette curate con trasparenze Kvantum dinamiche, 27 varianti icone WhiteSur, tinting Dock e Launchpad coordinato.</p>
+        </article>
+        <article class="card glass">
+          <div class="card-badge">UI</div>
+          <h3>Liquid Glass</h3>
+          <p>Barra superiore fissa e arrotondata che non copre i bottoni finestra, blur profondo e angoli arrotondati su KWin.</p>
+        </article>
+        <article class="card glass">
+          <div class="card-badge">APP</div>
+          <h3>CachyMac Settings</h3>
+          <p>Pannello dedicato minimal per gestire temi, mouse, sfondi 4K, dock, animazioni, angoli attivi e notifiche.</p>
+        </article>
+        <article class="card glass">
+          <div class="card-badge">4K</div>
+          <h3>Sfondi &amp; Font</h3>
+          <p>12 sfondi 4K già pronti, tipografia nitida Inter &amp; JetBrains Mono e terminale Konsole trasparente.</p>
+        </article>
+        <article class="card glass">
+          <div class="card-badge">SYS</div>
+          <h3>Base CachyOS</h3>
+          <p>Tutta la reattività del kernel ottimizzato CachyOS e dell'ecosistema Arch Linux, con supporto UEFI &amp; BIOS.</p>
+        </article>
+        <article class="card glass">
+          <div class="card-badge">GPL</div>
+          <h3>100% Free &amp; Open</h3>
+          <p>Gratuito per tutti, codice sorgente aperto su GitHub sotto licenza GPL-3.0, zero tracciamento.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="container section">
+      <div class="download-box glass">
+        <div>
+          <span class="pill glass-soft">CachyMac 26.5 · x86_64</span>
+          <h2>Scarica e avvia in pochi minuti</h2>
+          <p>La ISO è divisa in 2 parti (`part0` e `part1`, ~1,2 GB ciascuna) per rispettare il limite di GitHub Releases. Scaricale insieme a `SHA256SUMS.txt` e uniscile con un comando:</p>
+
+          <div class="code-box">
+            <div class="code-head">
+              <span>Linux / macOS</span>
+              <button class="copy-btn" data-copy="cat CachyMac-26.5-x86_64.iso.part0 CachyMac-26.5-x86_64.iso.part1 > CachyMac-26.5-x86_64.iso">Copia</button>
+            </div>
+            <code>cat CachyMac-26.5-x86_64.iso.part0 CachyMac-26.5-x86_64.iso.part1 &gt; CachyMac-26.5-x86_64.iso</code>
+          </div>
+
+          <div class="code-box">
+            <div class="code-head">
+              <span>Windows (cmd)</span>
+              <button class="copy-btn" data-copy="copy /b CachyMac-26.5-x86_64.iso.part0+CachyMac-26.5-x86_64.iso.part1 CachyMac-26.5-x86_64.iso">Copia</button>
+            </div>
+            <code>copy /b CachyMac-26.5-x86_64.iso.part0+CachyMac-26.5-x86_64.iso.part1 CachyMac-26.5-x86_64.iso</code>
+          </div>
+          <p class="small-note">Poi copia la ISO su una chiavetta USB con <strong>Ventoy</strong>, <strong>balenaEtcher</strong> o <strong>Rufus</strong>.</p>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-block" href="https://github.com/XlinuxCachyOSX/CachyMac/releases/tag/v26.5" target="_blank" rel="noopener">
+            Apri Release v26.5
+          </a>
+          <a class="btn btn-ghost glass-soft btn-block" href="https://github.com/XlinuxCachyOSX/CachyMac/releases" target="_blank" rel="noopener">
+            Tutte le versioni
+          </a>
+          <ul class="req-list">
+            <li>Architettura: <strong>x86_64 (64-bit)</strong></li>
+            <li>RAM: <strong>4 GB min · 8+ GB consigliati</strong></li>
+            <li>USB: <strong>4 GB o superiore</strong></li>
+            <li>Licenza: <strong>GPL-3.0</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support" class="container section">
+      <div class="support-box glass">
+        <h2>Ti piace CachyMac?</h2>
+        <p>È completamente gratuito e open-source. Se vuoi supportare lo sviluppo e le prossime release, puoi fare una donazione volontaria su PayPal.</p>
+        <a class="btn btn-accent btn-lg" href="https://paypal.me/CachyMac" target="_blank" rel="noopener">
+          Supporta su paypal.me/CachyMac
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-brand">
+      <img src="./cachymac-logo.svg" alt="" width="20" height="20">
+      <span>CachyMac · GPL-3.0 Open Source</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/XlinuxCachyOSX/CachyMac" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/XlinuxCachyOSX/CachyMac/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://paypal.me/CachyMac" target="_blank" rel="noopener">PayPal</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
