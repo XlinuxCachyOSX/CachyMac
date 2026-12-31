@@ -1,0 +1,43 @@
+============================================================
+  Grazie per aver scelto CachyMac 26.5 (Liquid Glass)!
+============================================================
+
+1) DOWNLOAD DELLA ISO E CODICE SORGENTE (GPL-3.0)
+------------------------------------------------------------
+Inserisci qui il tuo link privato di download (es. Google Drive,
+Mega, Cloudflare R2, Dropbox o repository con accesso su invito):
+
+  Download part0: <INSERISCI_LINK_PART0>
+  Download part1: <INSERISCI_LINK_PART1>
+  SHA256SUMS:     <INSERISCI_LINK_SHA256>
+  Codice sorgente (GPL-3.0): <INSERISCI_LINK_SORGENTE>
+
+2) UNISCI LE DUE PARTI DELLA ISO
+------------------------------------------------------------
+Linux / macOS:
+  cat CachyMac-26.5-x86_64.iso.part0 CachyMac-26.5-x86_64.iso.part1 > CachyMac-26.5-x86_64.iso
+
+Windows (cmd):
+  copy /b CachyMac-26.5-x86_64.iso.part0+CachyMac-26.5-x86_64.iso.part1 CachyMac-26.5-x86_64.iso
+
+3) VERIFICA INTEGRITA' (opzionale ma consigliata)
+------------------------------------------------------------
+Linux:
+  sha256sum -c SHA256SUMS.txt
+
+4) CREA LA CHIAVETTA USB AVVIABILE
+------------------------------------------------------------
+- Consigliato: Ventoy (copia semplicemente il file .iso nella chiavetta)
+- Alternativa: balenaEtcher o Rufus (modalita' DD su Windows)
+- Riavvia il PC, entra nel Boot Menu (F12 / F11 / F8 / ESC) e avvia da USB.
+
+5) PERSONALIZZAZIONE
+------------------------------------------------------------
+Una volta avviato il desktop, apri "CachyMac Settings" dalla Dock
+per scegliere tra i 23 temi Liquid Glass, cambiare icone, sfondi 4K,
+velocita' animazioni, cursore e aspetto della barra superiore.
+
+6) LICENZA
+------------------------------------------------------------
+Questo progetto e' distribuito sotto licenza GPL-3.0.
+Progetto indipendente basato su CachyOS / Arch Linux.
