@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- Scroll progress beam -->
+  <div id="scroll-bar" class="scroll-bar" aria-hidden="true"></div>
   <!-- Interactive particles canvas -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <!-- Ambient aurora orbs -->
@@ -37,6 +39,7 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-right">
+        <button id="spot-btn" class="lang-btn" type="button" title="Spotlight (Ctrl+K)" aria-label="Apri Spotlight">⌘K</button>
         <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
         <a class="btn btn-sm btn-accent" href="https://paypal.me/CachyMac" target="_blank" rel="noopener" data-i18n="nav_donate">Dona</a>
       </div>
@@ -117,6 +120,13 @@
                 <label>Opacità <span id="opac-val">58%</span>
                   <input id="opac-slider" type="range" min="20" max="92" value="58">
                 </label>
+              </div>
+              <div class="mock-walls" aria-label="Sfondi mockup">
+                <span class="mock-wall-label">Sfondo:</span>
+                <button type="button" class="wall-dot active" data-wall="aurora" title="Aurora"></button>
+                <button type="button" class="wall-dot" data-wall="sunset" title="Sunset"></button>
+                <button type="button" class="wall-dot" data-wall="forest" title="Forest"></button>
+                <button type="button" class="wall-dot" data-wall="neon" title="Neon"></button>
               </div>
             </div>
           </div>
@@ -352,6 +362,20 @@
       <a href="https://paypal.me/CachyMac" target="_blank" rel="noopener">PayPal</a>
     </div>
   </footer>
+
+  <!-- Spotlight Overlay (Ctrl+K) -->
+  <div id="spotlight" class="spotlight hidden" role="dialog" aria-modal="true" aria-label="Spotlight">
+    <div class="spot-box glass">
+      <div class="spot-head">
+        <span class="t-accent">⌘</span>
+        <input id="spot-in" type="text" placeholder="Cerca sezioni, temi, comandi... (Esc per chiudere)" autocomplete="off">
+      </div>
+      <div id="spot-list" class="spot-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
 
   <script src="./script.js"></script>
 </body>

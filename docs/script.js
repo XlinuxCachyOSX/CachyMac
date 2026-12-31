@@ -365,3 +365,123 @@ if (mockRoot && mockFsBtn) {
   }
   requestAnimationFrame(step);
 })();
+
+// =========================================================================
+// Smooth Blurred Toast Notifications
+// =========================================================================
+function toast(msg) {
+  const host = document.getElementById("toasts");
+  if (!host) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => {
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 260);
+  }, 2200);
+}
+
+// =========================================================================
+// Scroll Progress Beam
+// =========================================================================
+const scrollBar = document.getElementById("scroll-bar");
+if (scrollBar) {
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : "0%";
+  }, { passive: true });
+}
+
+// =========================================================================
+// Mockup Wallpaper Switcher
+// =========================================================================
+document.querySelectorAll("[data-wall]").forEach((btn) => {
+  if (btn.classList.contains("mockup")) return;
+  btn.addEventListener("click", () => {
+    const wall = btn.dataset.wall;
+    if (mockRoot) mockRoot.dataset.wall = wall;
+    document.querySelectorAll(".wall-dot").forEach((b) => b.classList.toggle("active", b === btn));
+    toast(`Sfondo desktop: ${wall}`);
+  });
+});
+
+// =========================================================================
+// Subtle 3D Glass Tilt on Feature Cards
+// =========================================================================
+document.querySelectorAll(".glow-card").forEach((card) => {
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+    card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+  });
+  card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+});
+
+// =========================================================================
+// Interactive Spotlight Quick Launcher (Ctrl+K / Cmd+K)
+// =========================================================================
+const spot = document.getElementById("spotlight");
+const spotIn = document.getElementById("spot-in");
+const spotList = document.getElementById("spot-list");
+const spotBtn = document.getElementById("spot-btn");
+
+const SPOT_ACTIONS = [
+  { label: "Apri Desktop Fullscreen", hint: "Simulatore", run: () => { if (mockFsBtn) mockFsBtn.click(); } },
+  { label: "Apri Mini-Konsole", hint: "Terminale", run: () => { if (dockKonsole) dockKonsole.click(); } },
+  { label: "Vai al Download v26.5", hint: "ISO", run: () => { location.hash = "#download"; } },
+  { label: "Vai a Funzionalità", hint: "Sezione", run: () => { location.hash = "#features"; } },
+  { label: "Vai a Confronto", hint: "Sezione", run: () => { location.hash = "#compare"; } },
+  { label: "Vai a FAQ", hint: "Aiuto", run: () => { location.hash = "#faq"; } },
+  { label: "Tema: Ocean", hint: "Colore", run: () => setSiteTheme("ocean") },
+  { label: "Tema: Midnight", hint: "Colore", run: () => setSiteTheme("violet") },
+  { label: "Tema: Emerald", hint: "Colore", run: () => setSiteTheme("emerald") },
+  { label: "Tema: Sunset", hint: "Colore", run: () => setSiteTheme("sunset") },
+  { label: "Tema: Rose", hint: "Colore", run: () => setSiteTheme("rose") },
+  { label: "Tema: Graphite", hint: "Colore", run: () => setSiteTheme("graphite") },
+  { label: "Cambia lingua IT / EN", hint: "Lingua", run: () => { if (langBtn) langBtn.click(); } },
+  { label: "Supporta su PayPal", hint: "paypal.me/CachyMac", run: () => window.open("https://paypal.me/CachyMac", "_blank", "noopener") },
+];
+
+function setSiteTheme(name) {
+  document.documentElement.dataset.theme = name;
+  document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b.dataset.setTheme === name));
+  try { localStorage.setItem("cachymac-site-theme", name); } catch (_) {}
+  toast(`Tema attivo: ${name}`);
+}
+
+function renderSpot(q = "") {
+  if (!spotList) return;
+  const f = q.trim().toLowerCase();
+  const items = SPOT_ACTIONS.filter((a) => !f || a.label.toLowerCase().includes(f) || a.hint.toLowerCase().includes(f));
+  spotList.innerHTML = "";
+  items.forEach((a) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "spot-item";
+    b.innerHTML = `<span>${a.label}</span><small>${a.hint}</small>`;
+    b.addEventListener("click", () => { closeSpot(); a.run(); });
+    spotList.appendChild(b);
+  });
+}
+
+function openSpot() {
+  if (!spot) return;
+  spot.classList.remove("hidden");
+  renderSpot("");
+  if (spotIn) { spotIn.value = ""; setTimeout(() => spotIn.focus(), 40); }
+}
+function closeSpot() { if (spot) spot.classList.add("hidden"); }
+
+if (spotBtn) spotBtn.addEventListener("click", openSpot);
+if (spot) spot.addEventListener("click", (e) => { if (e.target === spot) closeSpot(); });
+if (spotIn) spotIn.addEventListener("input", () => renderSpot(spotIn.value));
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    spot && spot.classList.contains("hidden") ? openSpot() : closeSpot();
+  } else if (e.key === "Escape") {
+    closeSpot();
+  }
+});
