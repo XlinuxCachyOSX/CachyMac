@@ -57,4 +57,4 @@ cmd /c "copy /b CachyMac-26.4-x86_64.iso.part0 + CachyMac-26.4-x86_64.iso.part1 
 
 CachyMac is completely free and open-source (GPL-3.0). If you enjoy it and want to support development, you can leave a voluntary donation via PayPal:
 
-[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=ilprogamer1233dd%40gmail.com&no_recurring=0&currency_code=EUR)
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/CachyMac)
